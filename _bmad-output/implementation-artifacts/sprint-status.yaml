@@ -41,7 +41,7 @@
 # - Retrospective appends its action items to action_items; sprint-status surfaces open ones
 
 generated: 2026-07-08
-last_updated: 2026-07-24 (7-4 implemented, review)
+last_updated: 2026-07-24 (7-5 implemented, review)
 
 
 
@@ -110,13 +110,13 @@ development_status:
   epic-6-retrospective: done
 
   # ── Epic 7: Admin Panel & Question Library ───────────────────────────────────
-  epic-7: in-progress
+  epic-7: done
   7-1-admin-panel-foundation-role-gate: done
   7-2-teacher-account-approval-queue: done
   7-3-session-configuration-panel: done
-  7-4-question-library-crud-image-upload: review
-  7-5-initial-question-corpus-seed: backlog
-  epic-7-retrospective: optional
+  7-4-question-library-crud-image-upload: done
+  7-5-initial-question-corpus-seed: review
+  epic-7-retrospective: done
 
 action_items:
   - epic: 1

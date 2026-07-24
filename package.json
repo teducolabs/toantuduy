@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack -p 4200",
-    "build": "prisma migrate deploy && next build",
+    "build": "prisma migrate deploy && tsx prisma/seed-corpus.ts && next build",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
     "postinstall": "prisma generate",
-    "db:seed": "dotenv -e .env.local -- tsx prisma/seed.ts"
+    "db:seed": "dotenv -e .env.local -- tsx prisma/seed.ts",
+    "db:seed:corpus": "dotenv -e .env.local -- tsx prisma/seed-corpus.ts --force"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

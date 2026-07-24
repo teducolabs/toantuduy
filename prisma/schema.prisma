@@ -143,6 +143,7 @@ model Question {
   imageUrl        String? // fully-qualified Supabase CDN URL or null — never a relative path (AD-13)
   choices         Json // array of 2-4 choice strings/objects
   correctAnswer   String
+  seedKey         String?   @unique // stable fixture business key (Story 7.5); null for admin-authored questions
   skillId         String
   skill           Skill     @relation(fields: [skillId], references: [id], onDelete: Restrict)
   gradeBand       GradeBand
