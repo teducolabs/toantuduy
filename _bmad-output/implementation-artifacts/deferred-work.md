@@ -126,3 +126,9 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-login-password-visibility-toggle.md`
   summary: `src/app/register/page.tsx`'s two password fields (`password`, `confirmPassword`) have no show/hide toggle, unlike the login form.
   evidence: Pre-existing gap not touched by this change; adding parity would be a separate UI change to a different page/form.
+
+## Deferred from: one-shot spec-fix-logout-hardcoded-base-url (2026-07-24)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-fix-logout-hardcoded-base-url.md`
+  summary: `NEXTAUTH_URL` is a required env var (`src/lib/env.ts`) and NextAuth v5 prefers it over the request host when building redirect/action URLs, so any environment with a stale or shared value (notably Vercel preview deployments pointing at the production domain) reproduces the wrong-host redirect class of bug; consider making it optional with `trustHost`/request-host fallback.
+  evidence: Adversarial review findings 1–2 — pre-existing configuration architecture, not introduced by this change; `src/lib/auth.ts` sets no `trustHost` and the zod schema forces the variable in every environment.

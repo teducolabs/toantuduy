@@ -9,7 +9,12 @@ const envSchema = z.object({
 
   // NextAuth
   NEXTAUTH_SECRET: z.string().min(32),
-  NEXTAUTH_URL: z.string().url(),
+  // Base for auth redirects, email links, and PayOS return URLs — consumers
+  // concatenate paths directly, so a trailing slash would produce `//login`.
+  NEXTAUTH_URL: z
+    .string()
+    .url()
+    .transform((u) => u.replace(/\/+$/, '')),
 
   // Google OAuth (Parent accounts only)
   GOOGLE_CLIENT_ID: z.string().min(1),

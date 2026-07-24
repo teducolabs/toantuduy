@@ -138,11 +138,12 @@ toantuduy/
    |---|---|
    | `DATABASE_URL` | Kết nối trực tiếp — **chỉ dùng cho** `prisma migrate` / `prisma db seed` |
    | `DATABASE_URL_POOLED` | Kết nối qua Supabase PgBouncer — dùng cho toàn bộ runtime |
-   | `NEXTAUTH_SECRET`, `NEXTAUTH_URL` | Cấu hình NextAuth v5 |
+   | `NEXTAUTH_SECRET`, `NEXTAUTH_URL` | Cấu hình NextAuth v5 — `NEXTAUTH_URL` **phải** trùng URL người dùng truy cập (dev: `http://localhost:4200`, production: domain thật). Sai giá trị sẽ khiến redirect login/logout trỏ nhầm host |
    | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth (chỉ dùng cho tài khoản Phụ huynh) |
    | `RESEND_API_KEY` | Gửi email xác thực/thông báo |
    | `PAYOS_CLIENT_ID`, `PAYOS_API_KEY`, `PAYOS_CHECKSUM_KEY` | Cổng thanh toán PayOS/MoMo |
    | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Supabase Storage (server-side only — **không** để lộ ở client) |
+   | `CRON_SECRET` | Bearer token bảo vệ các route `/api/cron/*` (tối thiểu 16 ký tự) |
 
 3. **Khởi tạo database**
 
